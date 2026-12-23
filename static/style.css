@@ -461,3 +461,5 @@ body { overflow-x: clip; }
   .verse-inner { padding: 54px 22px 50px; }
   .hero .mast-line span:nth-child(2) { order: 0; flex-basis: auto; }
 }
+
+.all-writing { margin: -4px 0 8px; text-align: right; font-family: var(--mono); font-size: .74rem; }
