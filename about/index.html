@@ -17,30 +17,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
 <link rel="stylesheet" href="/static/style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-about">
 <a class="skip" href="#main">Skip to content</a>
-<div class="shell">
-<aside class="sidebar" id="sidebar" aria-label="Site navigation">
-  <div class="side-inner">
+<header class="site-header">
+  <div class="header-inner">
     <a class="brand" href="/"><span class="brand-kicker">a journal</span><span class="brand-title">Help My <em>Unbelief</em></span></a>
-    <p class="side-tagline">Wrestling with faith, doubt and the weight of being alive.</p>
-    <nav class="side-nav"><a href="/"><span class="nav-no">i.</span>Writing</a><a href="/about/" class="active" aria-current="page"><span class="nav-no">ii.</span>About</a><a href="/topics/"><span class="nav-no">iii.</span>Topics</a><a href="/archive/"><span class="nav-no">iv.</span>Archive</a><a href="/references/"><span class="nav-no">v.</span>References</a></nav>
-    <section class="side-author">
-      <div class="monogram" aria-hidden="true">AM</div>
-      <div><strong>Alex Mathis</strong><p>Grew up in Nashville, baptized in 2016, and started digging into apologetics as a freshman at the University of Tennessee. Writing for ordinary believers with difficult questions.</p><a href="/about/">Read my story &rarr;</a></div>
-    </section>
-    <section class="side-block"><h2 class="side-h">Topics</h2><ul class="side-topics"><li class="muted">Nothing yet</li></ul></section>
-    <section class="side-block"><h2 class="side-h">Lately</h2><ol class="side-recent"><li class="muted">The first entry is coming.</li></ol></section>
-    <blockquote class="side-verse">&ldquo;I believe; help my unbelief!&rdquo;<cite>Mark 9:24</cite></blockquote>
+    <button class="menu-btn" aria-controls="site-nav" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Site navigation"><a href="/" style="--i:0"><span class="nav-no">i.</span>Writing</a><a href="/about/" class="active" aria-current="page" style="--i:1"><span class="nav-no">ii.</span>About</a><a href="/topics/" style="--i:2"><span class="nav-no">iii.</span>Topics</a><a href="/archive/" style="--i:3"><span class="nav-no">iv.</span>Archive</a><a href="/references/" style="--i:4"><span class="nav-no">v.</span>References</a></nav>
   </div>
-</aside>
-<div class="main-col">
-  <header class="topbar">
-    <button class="menu-btn" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">&#9776;</span> Menu</button>
-    <a class="topbar-title" href="/">Help My Unbelief</a>
-  </header>
-  <main id="main">
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="scrim"></div>
+<main id="main">
 <header class="page-head"><p class="kicker">About</p><h1>My Story</h1></header><div class="about-card"><div class="monogram big" aria-hidden="true">AM</div><div><strong>Alex Mathis</strong><p>Grew up in Nashville, baptized in 2016, and started digging into apologetics as a freshman at the University of Tennessee. Writing for ordinary believers with difficult questions.</p></div></div><div class="prose dropcap"><p>My name is Alex Mathis, and I grew up in Nashville, Tennessee. This site is where I think out loud about faith: the reasons to believe, the questions that push back, and what it means to hold on to God when life gets hard.</p>
 <h2 id="before-the-questions">Before the questions</h2>
 <p>I was baptized in October of 2016. I was younger then, more innocent, and less thoughtful about the world around me. Christianity was a nice label, something I could assent to without effort. It was an ideal, almost utopian, and I had not yet asked much of it.</p>
@@ -54,21 +44,53 @@
 <p>I want this blog to be for ordinary believers who are seeking answers to difficult questions. You shouldn't need a seminary degree to ask whether your faith is true, or to find a thoughtful answer written in plain language.</p>
 <p>This isn't a site for winning debates. It's for grappling: with the reasons to believe, with the arguments against, and with the hardship and suffering that make faith feel difficult. If you're a believer with questions, a skeptic who's curious, or somewhere in between, I hope you find honest thinking here and feel a little less alone in it.</p>
 <p>If you want to go deeper, the <a href="/references/">References</a> page lists writers who have shaped my thinking, including Gavin Ortlund and William Lane Craig.</p></div>
-  </main>
-  <footer class="site-footer">
-    <p class="foot-verse">&ldquo;I believe; help my unbelief!&rdquo; <span>&mdash; Mark 9:24</span></p>
-    <p class="foot-meta">&copy; 2026 Help My Unbelief &middot; Alex Mathis &middot; <a href="/archive/">All entries</a></p>
-  </footer>
-</div>
-</div>
-<div class="scrim"></div>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <section class="foot-col foot-lead">
+      <a class="brand" href="/"><span class="brand-title">Help My <em>Unbelief</em></span></a>
+      <p class="side-tagline">Wrestling with faith, doubt and the weight of being alive.</p>
+      <blockquote class="side-verse">&ldquo;I believe; help my unbelief!&rdquo;<cite>Mark 9:24</cite></blockquote>
+    </section>
+    <section class="foot-col side-author">
+      <div class="monogram" aria-hidden="true">AM</div>
+      <div><strong>Alex Mathis</strong><p>Grew up in Nashville, baptized in 2016, and started digging into apologetics as a freshman at the University of Tennessee. Writing for ordinary believers with difficult questions.</p><a href="/about/">Read my story &rarr;</a></div>
+    </section>
+    <section class="foot-col"><h2 class="side-h">Topics</h2><ul class="side-topics"><li class="muted">Nothing yet</li></ul></section>
+    <section class="foot-col"><h2 class="side-h">Lately</h2><ol class="side-recent"><li class="muted">The first entry is coming.</li></ol></section>
+  </div>
+  <p class="foot-meta">&copy; 2026 Help My Unbelief &middot; Alex Mathis &middot; <a href="/archive/">All entries</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></p>
+</footer>
 <script>
 (function () {
-  var b = document.querySelector('.menu-btn'), s = document.getElementById('sidebar'), d = document.querySelector('.scrim');
-  function set(open) { document.body.classList.toggle('menu-open', open); b.setAttribute('aria-expanded', open); }
-  b.addEventListener('click', function () { set(!document.body.classList.contains('menu-open')); });
-  d.addEventListener('click', function () { set(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  var d = document, root = d.documentElement, hdr = d.querySelector('.site-header'), btn = d.querySelector('.menu-btn');
+  var bar = d.querySelector('.progress'), isArticle = d.body.classList.contains('page-article');
+  function setMenu(open) { d.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { setMenu(!d.body.classList.contains('menu-open')); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  d.querySelectorAll('.site-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY;
+    hdr.classList.toggle('scrolled', y > 24);
+    if (isArticle && bar) { var max = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')'; }
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col');
+  function show(el) { el.classList.add('in'); }
+  if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (n++ * 70) + 'ms';
+      show(e.target); io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  items.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { items.forEach(show); }, 4000);
 })();
 </script>
 </body>
