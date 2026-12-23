@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Reads · Still Friday</title>
+<meta name="description" content="A short list of reads each week on faith, doubt and hope.">
+<meta property="og:title" content="Weekly Reads">
+<meta property="og:description" content="A short list of reads each week on faith, doubt and hope.">
+<meta property="og:site_name" content="Still Friday">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://alexmathis1245.github.io/weekly/">
+<meta property="og:url" content="https://alexmathis1245.github.io/weekly/">
+<meta name="author" content="Alex Mathis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="page-weekly">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><span class="brand-kicker">a journal</span><span class="brand-title">Still <em>Friday</em></span></a>
+    <button class="menu-btn" aria-controls="site-nav" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Site navigation"><a href="/" style="--i:0"><span class="nav-no">i.</span>Home</a><a href="/blog/" style="--i:1"><span class="nav-no">ii.</span>Blog</a><a href="/daily/" style="--i:2"><span class="nav-no">iii.</span>Daily</a><a href="/weekly/" class="active" aria-current="page" style="--i:3"><span class="nav-no">iv.</span>Weekly Reads</a><a href="/references/" style="--i:4"><span class="nav-no">v.</span>References</a><a href="/about/" style="--i:5"><span class="nav-no">vi.</span>About</a></nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div class="scrim"></div>
+<main id="main">
+<header class="page-head"><p class="kicker">Every week</p><h1>Weekly Reads</h1><p class="dek">A few things worth your time this week, and every week before it.</p></header><div class="prose references weekly"><p>Every week I'll share a few things I've been reading, watching or listening to. Some are hard, some are hopeful, and all of them are honest. The newest week is always at the top.</p>
+<h2 id="week-of-december-21-2026">Week of December 21, 2026</h2>
+<ul><li><a href="https://credomag.com/2023/06/help-from-puddleglum/">Help from Puddleglum</a>, Gavin Ortlund (Credo Magazine): what a gloomy character from Narnia can teach us about holding on to faith when you can't feel it.</li><li><a href="https://bibleproject.com/explore/video/job/">The Book of Job</a> (BibleProject): a short animated video on the Bible's longest wrestling match with suffering.</li><li><a href="https://www.thegospelcoalition.org/article/problem-of-evil-is-problem-for-everyone/">The Problem of Evil Is a Problem for Everyone</a>, Gavin Ortlund (The Gospel Coalition): every way of seeing the world has to face suffering, not just Christianity.</li><li><a href="https://www.gutenberg.org/ebooks/3296"><em>Confessions</em></a>, Augustine (free to read): start with Book I. "Our heart is restless until it rests in you."</li></ul></div>
+</main>
+<footer class="site-footer">
+  <div class="foot-grid">
+    <section class="foot-col foot-lead">
+      <a class="brand" href="/"><span class="brand-title">Still <em>Friday</em></span></a>
+      <p class="side-tagline">…but Sunday&#x27;s comin&#x27;.</p>
+      <blockquote class="side-verse">&ldquo;Weeping may endure for a night, but joy cometh in the morning.&rdquo;<cite>Psalm 30:5</cite></blockquote>
+    </section>
+    <section class="foot-col"><h2 class="side-h">Topics</h2><ul class="side-topics"><li class="muted">Nothing yet</li></ul></section>
+    <section class="foot-col"><h2 class="side-h">Lately</h2><ol class="side-recent"><li class="muted">The first entry is coming.</li></ol></section>
+  </div>
+  <p class="foot-meta">&copy; 2026 Still Friday &middot; Alex Mathis &middot; <a href="/blog/">Blog</a> &middot; <a href="/daily/">Daily</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></p>
+</footer>
+<script>
+(function () {
+  var d = document, root = d.documentElement, hdr = d.querySelector('.site-header'), btn = d.querySelector('.menu-btn');
+  var bar = d.querySelector('.progress'), isArticle = d.body.classList.contains('page-article');
+  function setMenu(open) { d.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { setMenu(!d.body.classList.contains('menu-open')); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  d.querySelectorAll('.site-nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY;
+    hdr.classList.toggle('scrolled', y > 24);
+    if (isArticle && bar) { var max = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')'; }
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, .hero-art');
+  function show(el) { el.classList.add('in'); }
+  if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (n++ * 70) + 'ms';
+      show(e.target); io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  items.forEach(function (el) { io.observe(el); });
+  setTimeout(function () { items.forEach(show); }, 4000);
+})();
+</script>
+</body>
+</html>

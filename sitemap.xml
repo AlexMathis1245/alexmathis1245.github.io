@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alexmathis1245.github.io/</loc></url>
-  <url><loc>https://alexmathis1245.github.io/writing/</loc></url>
+  <url><loc>https://alexmathis1245.github.io/blog/</loc></url>
+  <url><loc>https://alexmathis1245.github.io/daily/</loc></url>
+  <url><loc>https://alexmathis1245.github.io/weekly/</loc></url>
   <url><loc>https://alexmathis1245.github.io/about/</loc></url>
   <url><loc>https://alexmathis1245.github.io/topics/</loc></url>
   <url><loc>https://alexmathis1245.github.io/archive/</loc></url>
   <url><loc>https://alexmathis1245.github.io/references/</loc></url>
+  <url><loc>https://alexmathis1245.github.io/daily/2026-12-21-prayer-requests/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

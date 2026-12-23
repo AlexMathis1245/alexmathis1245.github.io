@@ -261,10 +261,10 @@ main > :nth-child(3) { animation: rise .8s .22s var(--ease) both; }
 .now-note { transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
 .now-note:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 1px 0 var(--rule), 10px 14px 0 -2px var(--paper-3); }
 
-.js :is(main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, .hero-art) {
+.js :is(main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, .hero-art) {
   opacity: 0; transform: translateY(22px); transition: opacity .75s var(--ease), transform .75s var(--ease);
 }
-.js :is(main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, .hero-art).in { opacity: 1; transform: none; }
+.js :is(main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, .hero-art).in { opacity: 1; transform: none; }
 
 .entry { position: relative; }
 .entry::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
@@ -292,7 +292,7 @@ main > :nth-child(3) { animation: rise .8s .22s var(--ease) both; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
-  .js :is(main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, .hero-art) { opacity: 1; transform: none; }
+  .js :is(main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, .hero-art) { opacity: 1; transform: none; }
   @view-transition { navigation: none; }
 }
 
@@ -467,3 +467,43 @@ body { overflow-x: clip; }
 
 .hero-frame.zoom-subtle img { animation-name: slow-zoom-subtle; }
 @keyframes slow-zoom-subtle { from { transform: scale(1.01); } to { transform: scale(1.06); } }
+
+/* ------------------------------------------------------------ blog, daily, weekly */
+.blog-links { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: -10px 0 26px; font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+.blog-links a { text-decoration: none; }
+.blog-links a::after { content: " \2192"; }
+
+.prayer-pin { position: relative; margin: 0 0 40px; padding: 30px 32px 32px; background: var(--navy); color: #fff; overflow: hidden; }
+.prayer-pin::after { content: "\271D"; position: absolute; right: 26px; top: -18px; font-size: 9rem; line-height: 1; color: rgba(156, 192, 232, .12); pointer-events: none; }
+.prayer-pin .kicker { color: var(--side-accent); }
+.prayer-pin h2 { font-family: var(--display); font-weight: 500; font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.1; margin: 0 0 10px; }
+.prayer-pin h2 a { color: #fff; text-decoration: none; }
+.prayer-pin p { color: var(--side-text); max-width: 34em; margin: 0 0 20px; }
+.prayer-pin .btn { background: #fff; color: var(--navy); border-color: #fff; }
+.prayer-pin .btn:hover { background: var(--accent-soft); }
+
+.d-feed { max-width: 720px; }
+.d-post { position: relative; padding: 26px 0 26px 28px; border-left: 2px solid var(--rule); margin-left: 6px; }
+.d-post::before { content: ""; position: absolute; left: -7px; top: 34px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+.d-post.d-prayer::before { background: var(--accent); }
+.d-meta { display: flex; gap: 14px; align-items: baseline; margin: 0 0 6px; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.d-kind { color: var(--accent); font-weight: 500; }
+.d-post h3 { font-family: var(--display); font-weight: 500; font-size: 1.45rem; line-height: 1.2; margin: 0 0 8px; }
+.d-post h3 a { color: var(--ink); text-decoration: none; }
+.d-post h3 a:hover { color: var(--accent); }
+.d-body { font-size: 1.02rem; }
+.d-body > :first-child { margin-top: 0; }
+.d-body > :last-child { margin-bottom: 10px; }
+.d-respond { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.d-feed-home { margin-top: 10px; }
+
+.comments { max-width: 720px; margin: 54px 0 0; padding-top: 28px; border-top: 1px solid var(--ink); }
+.comments h2 { font-family: var(--display); font-weight: 500; font-size: 1.8rem; margin: 0 0 6px; }
+.c-note { color: var(--ink-2); font-size: .98rem; margin: 0 0 18px; }
+.c-soon { padding: 16px 18px; background: var(--paper-2); color: var(--ink-2); font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; }
+#cusdis_thread { min-height: 120px; }
+.weekly h2 { font-family: var(--mono); font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); border-top: 1px solid var(--ink); padding-top: 18px; }
+@media (max-width: 640px) {
+  .prayer-pin { padding: 24px 20px; }
+  .d-post { padding-left: 20px; }
+}
