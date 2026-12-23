@@ -464,3 +464,6 @@ body { overflow-x: clip; }
 .all-writing { margin: -4px 0 8px; text-align: right; font-family: var(--mono); font-size: .74rem; }
 
 .witness:nth-child(8n+1) .w-front .w-hook, .witness:nth-child(8n+4) .w-front .w-hook, .witness:nth-child(8n+5) .w-front .w-hook, .witness:nth-child(8n+8) .w-front .w-hook { color: #fff; }
+
+.hero-frame.zoom-subtle img { animation-name: slow-zoom-subtle; }
+@keyframes slow-zoom-subtle { from { transform: scale(1.01); } to { transform: scale(1.06); } }
