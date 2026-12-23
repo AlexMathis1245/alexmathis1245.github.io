@@ -25,7 +25,7 @@
   <div class="header-inner">
     <a class="brand" href="/"><span class="brand-kicker">a journal</span><span class="brand-title">Still <em>Friday</em></span></a>
     <button class="menu-btn" aria-controls="site-nav" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Site navigation"><a href="/" style="--i:0"><span class="nav-no">i.</span>Home</a><a href="/blog/" class="active" aria-current="page" style="--i:1"><span class="nav-no">ii.</span>Blog</a><a href="/daily/" style="--i:2"><span class="nav-no">iii.</span>Daily</a><a href="/weekly/" style="--i:3"><span class="nav-no">iv.</span>Weekly Reads</a><a href="/references/" style="--i:4"><span class="nav-no">v.</span>References</a><a href="/about/" style="--i:5"><span class="nav-no">vi.</span>About</a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="Site navigation"><a href="/" style="--i:0"><span class="nav-no">i.</span>Home</a><a href="/news/" style="--i:1"><span class="nav-no">ii.</span>News</a><a href="/blog/" class="active" aria-current="page" style="--i:2"><span class="nav-no">iii.</span>Blog</a><a href="/daily/" style="--i:3"><span class="nav-no">iv.</span>Daily</a><a href="/weekly/" style="--i:4"><span class="nav-no">v.</span>Weekly Reads</a><a href="/references/" style="--i:5"><span class="nav-no">vi.</span>References</a><a href="/about/" style="--i:6"><span class="nav-no">vii.</span>About</a></nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
@@ -34,11 +34,61 @@
 <header class="blog-head bleed">
   <div class="bh-title"><p class="kicker">The journal</p><h1>Blog</h1></div>
   <div class="bh-side">
-    
-    <p class="dek">Essays on faith, doubt and the weight of being alive.</p>
+    <p class="bh-count" aria-hidden="true">05</p>
+    <p class="dek">5 entries so far.</p>
     <p class="blog-links"><a href="/topics/">Browse by topic</a><a href="/archive/">Every entry by month</a></p>
   </div>
-</header><p class="empty first-entry">The first entry is on its way. Until then, <a href="/#witnesses">meet the cloud of witnesses</a> or <a href="/references/">browse my reading list</a>.</p>
+</header><input class="search" type="search" id="q" placeholder="Search the journal&hellip;" aria-label="Search entries">
+<script>
+document.getElementById('q').addEventListener('input', function (e) {
+  var q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.entry').forEach(function (c) { c.hidden = q && c.dataset.search.indexOf(q) === -1; });
+});
+</script><div class="entries"><article class="entry wide" data-search="holy saturday: the longest day between the cross and the empty tomb there was a whole day when nothing happened. most of us live more of our lives there than we admit. hope">
+  <div class="entry-no">&numero;&nbsp;05</div>
+  <div class="entry-body">
+    <div class="entry-meta"><a class="cat" href="/category/hope/">Hope</a><time>December 22, 2026</time></div>
+    <h3><a href="/articles/holy-saturday-the-longest-day/">Holy Saturday: The Longest Day</a></h3>
+    <p>Between the cross and the empty tomb there was a whole day when nothing happened. Most of us live more of our lives there than we admit.</p>
+    <span class="read">2 min read</span>
+  </div>
+</article>
+<article class="entry " data-search="is doubt the opposite of faith? the bible is full of people who doubted, and jesus treats them with surprising gentleness. doubt may be part of faith&#x27;s story, not the end of it. doubt">
+  <div class="entry-no">&numero;&nbsp;04</div>
+  <div class="entry-body">
+    <div class="entry-meta"><a class="cat" href="/category/doubt/">Doubt</a><time>December 20, 2026</time></div>
+    <h3><a href="/articles/is-doubt-the-opposite-of-faith/">Is Doubt the Opposite of Faith?</a></h3>
+    <p>The Bible is full of people who doubted, and Jesus treats them with surprising gentleness. Doubt may be part of faith&#x27;s story, not the end of it.</p>
+    <span class="read">3 min read</span>
+  </div>
+</article>
+<article class="entry " data-search="mother teresa and the darkness for most of her life of service, mother teresa felt that god was absent. her private letters changed how many people think about faith and feeling. doubt">
+  <div class="entry-no">&numero;&nbsp;03</div>
+  <div class="entry-body">
+    <div class="entry-meta"><a class="cat" href="/category/doubt/">Doubt</a><time>December 18, 2026</time></div>
+    <h3><a href="/articles/mother-teresa-and-the-darkness/">Mother Teresa and the Darkness</a></h3>
+    <p>For most of her life of service, Mother Teresa felt that God was absent. Her private letters changed how many people think about faith and feeling.</p>
+    <span class="read">2 min read</span>
+  </div>
+</article>
+<article class="entry wide" data-search="when god is silent: the psalms of lament a large share of the psalms are complaints, honest prayers of people who felt abandoned by god. they give us permission, and words, to pray the same way. suffering">
+  <div class="entry-no">&numero;&nbsp;02</div>
+  <div class="entry-body">
+    <div class="entry-meta"><a class="cat" href="/category/suffering/">Suffering</a><time>December 16, 2026</time></div>
+    <h3><a href="/articles/when-god-is-silent-the-psalms-of-lament/">When God Is Silent: The Psalms of Lament</a></h3>
+    <p>A large share of the Psalms are complaints, honest prayers of people who felt abandoned by God. They give us permission, and words, to pray the same way.</p>
+    <span class="read">2 min read</span>
+  </div>
+</article>
+<article class="entry " data-search="how to read the bible when you&#x27;re struggling when faith feels thin, opening the bible can feel impossible. a few honest, practical places to start, and permission to go slowly. scripture">
+  <div class="entry-no">&numero;&nbsp;01</div>
+  <div class="entry-body">
+    <div class="entry-meta"><a class="cat" href="/category/scripture/">Scripture</a><time>December 13, 2026</time></div>
+    <h3><a href="/articles/how-to-read-the-bible-when-youre-struggling/">How to Read the Bible When You&#x27;re Struggling</a></h3>
+    <p>When faith feels thin, opening the Bible can feel impossible. A few honest, practical places to start, and permission to go slowly.</p>
+    <span class="read">2 min read</span>
+  </div>
+</article></div>
 </main>
 <footer class="site-footer">
   <div class="foot-grid">
@@ -47,8 +97,8 @@
       <p class="side-tagline">…but Sunday&#x27;s comin&#x27;.</p>
       <blockquote class="side-verse">&ldquo;Weeping may endure for a night, but joy cometh in the morning.&rdquo;<cite>Psalm 30:5</cite></blockquote>
     </section>
-    <section class="foot-col"><h2 class="side-h">Topics</h2><ul class="side-topics"><li class="muted">Nothing yet</li></ul></section>
-    <section class="foot-col"><h2 class="side-h">Lately</h2><ol class="side-recent"><li class="muted">The first entry is coming.</li></ol></section>
+    <section class="foot-col"><h2 class="side-h">Topics</h2><ul class="side-topics"><li><a href="/category/doubt/">Doubt</a><span>2</span></li><li><a href="/category/hope/">Hope</a><span>1</span></li><li><a href="/category/scripture/">Scripture</a><span>1</span></li><li><a href="/category/suffering/">Suffering</a><span>1</span></li></ul></section>
+    <section class="foot-col"><h2 class="side-h">Lately</h2><ol class="side-recent"><li><a href="/articles/holy-saturday-the-longest-day/"><span class="no">&numero;&nbsp;05</span>Holy Saturday: The Longest Day</a></li><li><a href="/articles/is-doubt-the-opposite-of-faith/"><span class="no">&numero;&nbsp;04</span>Is Doubt the Opposite of Faith?</a></li><li><a href="/articles/mother-teresa-and-the-darkness/"><span class="no">&numero;&nbsp;03</span>Mother Teresa and the Darkness</a></li><li><a href="/articles/when-god-is-silent-the-psalms-of-lament/"><span class="no">&numero;&nbsp;02</span>When God Is Silent: The Psalms of Lament</a></li></ol></section>
   </div>
   <p class="foot-meta">&copy; 2026 Still Friday &middot; Alex Mathis &middot; <a href="/blog/">Blog</a> &middot; <a href="/daily/">Daily</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></p>
 </footer>
@@ -69,7 +119,7 @@
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, .hero-art');
+  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, main .n-story, .hero-art');
   function show(el) { el.classList.add('in'); }
   if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {

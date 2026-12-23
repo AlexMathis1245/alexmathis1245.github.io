@@ -25,7 +25,7 @@
   <div class="header-inner">
     <a class="brand" href="/"><span class="brand-kicker">a journal</span><span class="brand-title">Still <em>Friday</em></span></a>
     <button class="menu-btn" aria-controls="site-nav" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Site navigation"><a href="/" style="--i:0"><span class="nav-no">i.</span>Home</a><a href="/blog/" style="--i:1"><span class="nav-no">ii.</span>Blog</a><a href="/daily/" class="active" aria-current="page" style="--i:2"><span class="nav-no">iii.</span>Daily</a><a href="/weekly/" style="--i:3"><span class="nav-no">iv.</span>Weekly Reads</a><a href="/references/" style="--i:4"><span class="nav-no">v.</span>References</a><a href="/about/" style="--i:5"><span class="nav-no">vi.</span>About</a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="Site navigation"><a href="/" style="--i:0"><span class="nav-no">i.</span>Home</a><a href="/news/" style="--i:1"><span class="nav-no">ii.</span>News</a><a href="/blog/" style="--i:2"><span class="nav-no">iii.</span>Blog</a><a href="/daily/" class="active" aria-current="page" style="--i:3"><span class="nav-no">iv.</span>Daily</a><a href="/weekly/" style="--i:4"><span class="nav-no">v.</span>Weekly Reads</a><a href="/references/" style="--i:5"><span class="nav-no">vi.</span>References</a><a href="/about/" style="--i:6"><span class="nav-no">vii.</span>About</a></nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
@@ -59,8 +59,8 @@
       <p class="side-tagline">…but Sunday&#x27;s comin&#x27;.</p>
       <blockquote class="side-verse">&ldquo;Weeping may endure for a night, but joy cometh in the morning.&rdquo;<cite>Psalm 30:5</cite></blockquote>
     </section>
-    <section class="foot-col"><h2 class="side-h">Topics</h2><ul class="side-topics"><li class="muted">Nothing yet</li></ul></section>
-    <section class="foot-col"><h2 class="side-h">Lately</h2><ol class="side-recent"><li class="muted">The first entry is coming.</li></ol></section>
+    <section class="foot-col"><h2 class="side-h">Topics</h2><ul class="side-topics"><li><a href="/category/doubt/">Doubt</a><span>2</span></li><li><a href="/category/hope/">Hope</a><span>1</span></li><li><a href="/category/scripture/">Scripture</a><span>1</span></li><li><a href="/category/suffering/">Suffering</a><span>1</span></li></ul></section>
+    <section class="foot-col"><h2 class="side-h">Lately</h2><ol class="side-recent"><li><a href="/articles/holy-saturday-the-longest-day/"><span class="no">&numero;&nbsp;05</span>Holy Saturday: The Longest Day</a></li><li><a href="/articles/is-doubt-the-opposite-of-faith/"><span class="no">&numero;&nbsp;04</span>Is Doubt the Opposite of Faith?</a></li><li><a href="/articles/mother-teresa-and-the-darkness/"><span class="no">&numero;&nbsp;03</span>Mother Teresa and the Darkness</a></li><li><a href="/articles/when-god-is-silent-the-psalms-of-lament/"><span class="no">&numero;&nbsp;02</span>When God Is Silent: The Psalms of Lament</a></li></ol></section>
   </div>
   <p class="foot-meta">&copy; 2026 Still Friday &middot; Alex Mathis &middot; <a href="/blog/">Blog</a> &middot; <a href="/daily/">Daily</a> &middot; <a href="#main" class="to-top">Back to top &uarr;</a></p>
 </footer>
@@ -81,7 +81,7 @@
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, .hero-art');
+  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, main .n-story, .hero-art');
   function show(el) { el.classList.add('in'); }
   if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {
