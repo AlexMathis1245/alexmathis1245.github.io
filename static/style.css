@@ -779,3 +779,21 @@ body { overflow-x: clip; }
 }
 .n-hero .n-lead { padding: 0; border-left: 0; }
 .n-lead::after { content: none; display: none; }
+
+/* ------------------------------------------------------------ reading (weekly reads + library) */
+.weekly-band h1 em { font-weight: 300; }
+.rd-jump { display: flex; justify-content: center; gap: 12px; margin: 22px 0 0; }
+.rd-jump a { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  color: inherit; padding: 8px 16px; border: 1px solid currentColor; opacity: .85; transition: opacity .3s, background .3s; }
+.rd-jump a:hover { opacity: 1; background: rgba(255,255,255,.1); }
+.wk-earlier { margin: 8px auto 0; }
+.wk-earlier > summary { cursor: pointer; list-style: none; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.wk-earlier > summary::-webkit-details-marker { display: none; }
+.wk-earlier > summary::before { content: "+"; display: inline-block; width: 1.4em; color: var(--accent); }
+.wk-earlier[open] > summary::before { content: "\2013"; }
+.wk-earlier > summary span { color: var(--ink-3); }
+.wk-earlier .wk-rows { width: auto; margin: 0; }
+.rd-lib { margin-top: 80px; padding-top: 50px; border-top: 3px double var(--ink); scroll-margin-top: 80px; }
+.rd-lib h2 { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -.03em; margin: 8px 0 10px; }
+#this-week { scroll-margin-top: 90px; }
