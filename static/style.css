@@ -798,3 +798,4 @@ main .entry:hover { transform: translateY(-3px); box-shadow: var(--glass-shadow)
   .site-header { background-color: var(--navy); }
 }
 @media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+#latest { scroll-margin-top: 70px; }
