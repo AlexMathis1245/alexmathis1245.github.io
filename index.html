@@ -215,13 +215,7 @@
     <p class="dek">Between the cross and the empty tomb there was a whole day when nothing happened. Most of us live more of our lives there than we admit.</p>
     <p class="featured-meta"><time>December 22, 2026</time> &middot; 2 min read &middot; <a class="more" href="/articles/holy-saturday-the-longest-day/">Read the entry &rarr;</a></p>
   </div>
-</section></div><h2 class="section-h"><span>Earlier entries</span></h2><input class="search" type="search" id="q" placeholder="Search the journal&hellip;" aria-label="Search entries">
-<script>
-document.getElementById('q').addEventListener('input', function (e) {
-  var q = e.target.value.toLowerCase().trim();
-  document.querySelectorAll('.entry').forEach(function (c) { c.hidden = q && c.dataset.search.indexOf(q) === -1; });
-});
-</script><div class="entries"><article class="entry wide" data-search="is doubt the opposite of faith? the bible is full of people who doubted, and jesus treats them with surprising gentleness. doubt may be part of faith&#x27;s story, not the end of it. doubt">
+</section></div><h2 class="section-h"><span>Earlier entries</span></h2><div class="entries"><article class="entry wide" data-search="is doubt the opposite of faith? the bible is full of people who doubted, and jesus treats them with surprising gentleness. doubt may be part of faith&#x27;s story, not the end of it. doubt">
   <div class="entry-no">&numero;&nbsp;04</div>
   <div class="entry-body">
     <div class="entry-meta"><a class="cat" href="/category/doubt/">Doubt</a><time>December 20, 2026</time></div>
@@ -247,16 +241,7 @@ document.getElementById('q').addEventListener('input', function (e) {
     <p>A large share of the Psalms are complaints, honest prayers of people who felt abandoned by God. They give us permission, and words, to pray the same way.</p>
     <span class="read">2 min read</span>
   </div>
-</article>
-<article class="entry wide" data-search="how to read the bible when you&#x27;re struggling when faith feels thin, opening the bible can feel impossible. a few honest, practical places to start, and permission to go slowly. scripture">
-  <div class="entry-no">&numero;&nbsp;01</div>
-  <div class="entry-body">
-    <div class="entry-meta"><a class="cat" href="/category/scripture/">Scripture</a><time>December 13, 2026</time></div>
-    <h3><a href="/articles/how-to-read-the-bible-when-youre-struggling/">How to Read the Bible When You&#x27;re Struggling</a></h3>
-    <p>When faith feels thin, opening the Bible can feel impossible. A few honest, practical places to start, and permission to go slowly.</p>
-    <span class="read">2 min read</span>
-  </div>
-</article></div><script>
+</article></div><p class="all-writing more-below"><a class="more" href="/blog/">All 5 entries on the blog &rarr;</a></p><script>
 (function () {
   document.querySelectorAll('.witness').forEach(function (card) {
     var front = card.querySelector('.w-front .w-turn'), back = card.querySelector('.w-turn-back');
@@ -288,7 +273,7 @@ document.getElementById('q').addEventListener('input', function (e) {
 <script>
 (function () {
   var d = document, root = d.documentElement, hdr = d.querySelector('.site-header'), btn = d.querySelector('.menu-btn');
-  var bar = d.querySelector('.progress'), isArticle = d.body.classList.contains('page-article');
+  var bar = d.querySelector('.progress'), isArticle = !!(bar && getComputedStyle(bar).display !== 'none'), lastY = 0;
   function setMenu(open) { d.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); }
   btn.addEventListener('click', function () { setMenu(!d.body.classList.contains('menu-open')); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
@@ -298,12 +283,19 @@ document.getElementById('q').addEventListener('input', function (e) {
     ticking = false;
     var y = window.scrollY;
     hdr.classList.toggle('scrolled', y > 24);
+    if (Math.abs(y - lastY) > 6) { hdr.classList.toggle('tucked', y > lastY && y > 320); lastY = y; }
     if (isArticle && bar) { var max = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')'; }
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, main .n-story, .hero-art');
+  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .w-intro, main .d-post, main .prayer-pin, main .about-prose > :is(h2, blockquote), main .wk-row, main .wk-earlier, main .rd-lib, main .ref-grid, main .comments, main .blog-head, main .verse-inner');
   function show(el) { el.classList.add('in'); }
+  d.querySelectorAll('main img:not(.hero-frame img)').forEach(function (im) {
+    if (im.complete && im.naturalWidth) return;
+    im.classList.add('fade');
+    function done() { im.classList.add('loaded'); }
+    im.addEventListener('load', done); im.addEventListener('error', done); setTimeout(done, 3000);
+  });
   if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {
     var n = 0;

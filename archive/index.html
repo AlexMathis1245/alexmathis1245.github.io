@@ -48,7 +48,7 @@
 <script>
 (function () {
   var d = document, root = d.documentElement, hdr = d.querySelector('.site-header'), btn = d.querySelector('.menu-btn');
-  var bar = d.querySelector('.progress'), isArticle = d.body.classList.contains('page-article');
+  var bar = d.querySelector('.progress'), isArticle = !!(bar && getComputedStyle(bar).display !== 'none'), lastY = 0;
   function setMenu(open) { d.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); }
   btn.addEventListener('click', function () { setMenu(!d.body.classList.contains('menu-open')); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
@@ -58,12 +58,19 @@
     ticking = false;
     var y = window.scrollY;
     hdr.classList.toggle('scrolled', y > 24);
+    if (Math.abs(y - lastY) > 6) { hdr.classList.toggle('tucked', y > lastY && y > 320); lastY = y; }
     if (isArticle && bar) { var max = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')'; }
   }
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .q-item, main .d-post, main .prayer-pin, main .n-story, .hero-art');
+  var items = d.querySelectorAll('main .entry, main .topic-block, main .archive-month, main .section-h, main .about-card, main .pager, .site-footer .foot-col, main .witness, main .w-intro, main .d-post, main .prayer-pin, main .about-prose > :is(h2, blockquote), main .wk-row, main .wk-earlier, main .rd-lib, main .ref-grid, main .comments, main .blog-head, main .verse-inner');
   function show(el) { el.classList.add('in'); }
+  d.querySelectorAll('main img:not(.hero-frame img)').forEach(function (im) {
+    if (im.complete && im.naturalWidth) return;
+    im.classList.add('fade');
+    function done() { im.classList.add('loaded'); }
+    im.addEventListener('load', done); im.addEventListener('error', done); setTimeout(done, 3000);
+  });
   if (!('IntersectionObserver' in window)) { items.forEach(show); return; }
   var io = new IntersectionObserver(function (entries) {
     var n = 0;
